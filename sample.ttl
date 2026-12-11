@@ -1,0 +1,371 @@
+# Shelf Graph: sample data (12 works). BIBFRAME for Work/Instance/Item, SKOS for subjects.
+# The sg: namespace is a placeholder. Wikidata links are not included yet; they come from the reconciliation step.
+# All records are unverified transcriptions from spine photos.
+
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sg: <https://example.org/shelfgraph/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+sg:BK0006-it a bf:Item ;
+    bf:itemOf sg:BK0006-i .
+
+sg:BK0007-it a bf:Item ;
+    bf:itemOf sg:BK0007-i .
+
+sg:BK0008-it a bf:Item ;
+    bf:itemOf sg:BK0008-i .
+
+sg:BK0011-it a bf:Item ;
+    bf:itemOf sg:BK0011-i .
+
+sg:BK0017-it a bf:Item ;
+    bf:itemOf sg:BK0017-i .
+
+sg:BK0022-it a bf:Item ;
+    bf:itemOf sg:BK0022-i .
+
+sg:BK0024-it a bf:Item ;
+    bf:itemOf sg:BK0024-i .
+
+sg:BK0025-it a bf:Item ;
+    bf:itemOf sg:BK0025-i .
+
+sg:BK0033-it a bf:Item ;
+    bf:itemOf sg:BK0033-i .
+
+sg:BK0034-it a bf:Item ;
+    bf:itemOf sg:BK0034-i .
+
+sg:BK0048-it a bf:Item ;
+    bf:itemOf sg:BK0048-i .
+
+sg:BK0050-it a bf:Item ;
+    bf:itemOf sg:BK0050-i .
+
+sg:AU0006 a bf:Person ;
+    rdfs:label "Czarnecka, Ewa" ;
+    dcterms:identifier "AU0006" ;
+    skos:altLabel "Ewa Czarnecka" .
+
+sg:AU0007 a bf:Person ;
+    rdfs:label "Fiut, Aleksander" ;
+    dcterms:identifier "AU0007" ;
+    skos:altLabel "Aleksander Fiut" .
+
+sg:AU0011 a bf:Person ;
+    rdfs:label "Kerouac, Jack" ;
+    dcterms:identifier "AU0011" ;
+    skos:altLabel "Jack Kerouac" .
+
+sg:AU0012 a bf:Person ;
+    rdfs:label "Knight, Brenda" ;
+    dcterms:identifier "AU0012" ;
+    skos:altLabel "Brenda Knight" .
+
+sg:AU0013 a bf:Person ;
+    rdfs:label "George-Warren, Holly" ;
+    dcterms:identifier "AU0013" ;
+    skos:altLabel "Holly George-Warren" .
+
+sg:AU0021 a bf:Person ;
+    rdfs:label "Alexander, Paul" ;
+    dcterms:identifier "AU0021" ;
+    skos:altLabel "Paul Alexander" .
+
+sg:AU0034 a bf:Person ;
+    rdfs:label "Gibbons, Dave" ;
+    dcterms:identifier "AU0034" ;
+    skos:altLabel "Dave Gibbons" .
+
+sg:AU0035 a bf:Person ;
+    rdfs:label "O’Neill, Kevin" ;
+    dcterms:identifier "AU0035" ;
+    skos:altLabel "Kevin O’Neill" .
+
+sg:BK0006 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0007 ],
+        [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0006 ] ;
+    bf:genreForm sg:form-interviews ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0001,
+        sg:SU0001 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Conversations with Czesław Miłosz"@en ] ;
+    dcterms:identifier "BK0006" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0006-i a bf:Instance ;
+    bf:instanceOf sg:BK0006 .
+
+sg:BK0007 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0001 ] ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Kontynenty"@pl ] ;
+    dcterms:identifier "BK0007" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0007-i a bf:Instance ;
+    bf:instanceOf sg:BK0007 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0001 ] .
+
+sg:BK0008 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0001 ] ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Przygody młodego umysłu"@pl ] ;
+    dcterms:identifier "BK0008" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0008-i a bf:Instance ;
+    bf:instanceOf sg:BK0008 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0001 ] .
+
+sg:BK0011 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0001 ] ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0001 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Miłosz’s ABC’s"@en ] ;
+    dcterms:identifier "BK0011" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0011-i a bf:Instance ;
+    bf:instanceOf sg:BK0011 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0005 ] .
+
+sg:BK0017 a bf:Work ;
+    bf:genreForm sg:form-interviews ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:AU0001,
+        sg:SU0001 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Rozmowy z Czesławem Miłoszem"@pl ] ;
+    dcterms:identifier "BK0017" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:NeedsReview .
+
+sg:BK0017-i a bf:Instance ;
+    bf:instanceOf sg:BK0017 .
+
+sg:BK0022 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0011 ] ;
+    bf:genreForm sg:form-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "On the Road"@en ] ;
+    dcterms:identifier "BK0022" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0022-i a bf:Instance ;
+    bf:instanceOf sg:BK0022 .
+
+sg:BK0024 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0012 ] ;
+    bf:genreForm sg:form-biography ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002,
+        sg:SU0011 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Women of the Beat Generation"@en ] ;
+    dcterms:identifier "BK0024" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0024-i a bf:Instance ;
+    bf:instanceOf sg:BK0024 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0004 ] .
+
+sg:BK0025 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0013 ] ;
+    bf:genreForm sg:form-anthology ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "The Rolling Stone Book of the Beats"@en ] ;
+    dcterms:identifier "BK0025" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0025-i a bf:Instance ;
+    bf:instanceOf sg:BK0025 .
+
+sg:BK0033 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0020 ] ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "The Collected Poems"@en ] ;
+    dcterms:identifier "BK0033" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0033-i a bf:Instance ;
+    bf:instanceOf sg:BK0033 .
+
+sg:BK0034 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0021 ] ;
+    bf:genreForm sg:form-biography ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0020,
+        sg:SU0011 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Rough Magic"@en ] ;
+    dcterms:identifier "BK0034" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0034-i a bf:Instance ;
+    bf:instanceOf sg:BK0034 .
+
+sg:BK0048 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0034 ],
+        [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0033 ] ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "Watchmen"@en ] ;
+    dcterms:identifier "BK0048" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0048-i a bf:Instance ;
+    bf:instanceOf sg:BK0048 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0003 ] .
+
+sg:BK0050 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0035 ],
+        [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0033 ] ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "The League of Extraordinary Gentlemen"@en ] ;
+    dcterms:identifier "BK0050" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0050-i a bf:Instance ;
+    bf:instanceOf sg:BK0050 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0003 ] .
+
+sg:PB0004 a bf:Organization ;
+    rdfs:label "Conari Press" ;
+    dcterms:identifier "PB0004" .
+
+sg:PB0005 a bf:Organization ;
+    rdfs:label "Farrar, Straus and Giroux" ;
+    dcterms:identifier "PB0005" .
+
+sg:SU0003 a skos:Concept ;
+    dcterms:identifier "SU0003" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Poetry"@en .
+
+sg:form-anthology rdfs:label "Anthology" .
+
+sg:form-essays rdfs:label "Essays" .
+
+sg:form-novel rdfs:label "Novel" .
+
+sg:form-poetry rdfs:label "Poetry" .
+
+sg:AU0020 a bf:Person ;
+    rdfs:label "Plath, Sylvia" ;
+    dcterms:identifier "AU0020" ;
+    skos:altLabel "Sylvia Plath" .
+
+sg:AU0033 a bf:Person ;
+    rdfs:label "Moore, Alan" ;
+    dcterms:identifier "AU0033" ;
+    skos:altLabel "Alan Moore" .
+
+sg:PB0001 a bf:Organization ;
+    rdfs:label "Znak" ;
+    dcterms:identifier "PB0001" .
+
+sg:PB0003 a bf:Organization ;
+    rdfs:label "DC Comics" ;
+    dcterms:identifier "PB0003" .
+
+sg:SR0001 a bf:Series ;
+    rdfs:label "Dzieła zebrane (Miłosz, Znak)"@pl ;
+    dcterms:identifier "SR0001" .
+
+sg:SU0006 a skos:Concept ;
+    dcterms:identifier "SU0006" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Comics and graphic novels"@en .
+
+sg:SU0011 a skos:Concept ;
+    dcterms:identifier "SU0011" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Biography and memoir"@en .
+
+sg:form-biography rdfs:label "Biography" .
+
+sg:form-collected-works rdfs:label "Collected works" .
+
+sg:form-graphic-novel rdfs:label "Graphic novel" .
+
+sg:form-interviews rdfs:label "Interviews" .
+
+<http://id.loc.gov/vocabulary/languages/pol> rdfs:label "Polish" .
+
+sg:SU0002 a skos:Concept ;
+    dcterms:identifier "SU0002" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Beat Generation"@en .
+
+sg:AU0001 a bf:Person ;
+    rdfs:label "Miłosz, Czesław" ;
+    dcterms:identifier "AU0001" ;
+    skos:altLabel "Czesław Miłosz" .
+
+sg:SU0001 a skos:Concept ;
+    dcterms:identifier "SU0001" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Polish literature"@en .
+
+sg:scheme a skos:ConceptScheme ;
+    rdfs:label "Shelf Graph working subjects (not LCSH)" .
+
+<http://id.loc.gov/vocabulary/languages/eng> rdfs:label "English" .
+
