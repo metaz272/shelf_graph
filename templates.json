@@ -1,0 +1,37 @@
+{
+  "conventions": {
+    "slotSyntax": "{{name}} in a .rq file is replaced with <IRI> (or UNDEF / empty text where noted). Never paste raw user text into a query.",
+    "namespace": "sg: is a placeholder (https://example.org/shelfgraph/). Replace it with your own persistent namespace.",
+    "entityResolution": "Slot values come from fuzzy-matching the user's words against catalog labels and aliases. If several match, ask which one."
+  },
+  "slotTypes": {
+    "Agent": "bf:Person, bf:Organization or bf:Agent",
+    "Work": "bf:Work",
+    "Concept": "skos:Concept",
+    "Org": "publisher (Agent) or series",
+    "Language": "id.loc.gov language IRI",
+    "Movement": "Wikidata item from the cache"
+  },
+  "templates": [
+    {"id": "by-author", "q": 1, "question": "What do I own by a given author?", "patterns": ["what do i have by {agent}", "books by {agent}", "{agent} titles"], "slots": {"agent": "Agent"}, "query": "queries/q01-by-author.rq", "render": "list+graph", "explain": "Titles with {agent} as a creator"},
+    {"id": "title-details", "q": 2, "question": "What are the details of a given title?", "patterns": ["tell me about {work}", "details for {work}", "who published {work}"], "slots": {"work": "Work"}, "query": "queries/q02-title-details.rq", "render": "record+graph", "explain": "Creators, subjects, language, form and publisher of {work}"},
+    {"id": "about-person", "q": 3, "question": "Which titles are about a given person?", "patterns": ["books about {agent}", "who wrote about {agent}", "titles on {agent}"], "slots": {"agent": "Agent"}, "query": "queries/q03-about-person.rq", "render": "list+graph", "explain": "Titles whose subject is {agent}"},
+    {"id": "by-subject", "q": 4, "question": "What do I own on a given subject?", "patterns": ["{concept} books", "books on {concept}", "anything about {concept}"], "slots": {"concept": "Concept"}, "query": "queries/q04-by-subject.rq", "render": "list+graph", "explain": "Titles with subject {concept} or a narrower subject"},
+    {"id": "by-publisher-or-series", "q": 5, "question": "What do I own from a given publisher or series?", "patterns": ["anything from {org}", "{org} books", "published by {org}"], "slots": {"org": "Org"}, "query": "queries/q05-by-publisher-or-series.rq", "render": "list+graph", "explain": "Titles published by or in the series {org}"},
+    {"id": "author-connection", "q": 6, "question": "How are two authors connected on my shelves?", "patterns": ["how are {agentA} and {agentB} connected", "link between {agentA} and {agentB}"], "slots": {"agentA": "Agent", "agentB": "Agent"}, "query": "queries/q06-author-connection.rq", "render": "path-graph", "explain": "Shared subjects, publishers, titles or authorship links between {agentA} and {agentB}"},
+    {"id": "language-form", "q": 7, "question": "What do I own in a given language or form, and is it translated?", "patterns": ["{language} {form}", "{language} books", "what's in {language}"], "slots": {"language": "Language", "formClause": "optional"}, "query": "queries/q07-language-form.rq", "render": "list", "explain": "Titles in {language}, with a translation flag"},
+    {"id": "movement-members", "q": 8, "question": "Which of my authors belong to a movement?", "patterns": ["which authors were {movement}", "{movement} writers", "who belongs to {movement}"], "slots": {"movement": "Movement"}, "query": "queries/q08-movement-members.rq", "render": "list+graph", "explain": "Authors linked to {movement} in the Wikidata cache"},
+    {"id": "influences-owned", "q": 9, "question": "Who influenced an author, and do I own their work?", "patterns": ["who influenced {agent}", "influences on {agent} that i own"], "slots": {"agent": "Agent"}, "query": "queries/q09-influences-owned.rq", "render": "list+graph", "explain": "Influencers of {agent} (Wikidata) with titles on your shelves"},
+    {"id": "needs-verification", "q": 10, "question": "Which records still need verification?", "patterns": ["what's unverified", "records to check", "needs review"], "slots": {}, "query": "queries/q10-needs-verification.rq", "render": "list", "explain": "Records whose verification status is not Verified"}
+  ],
+  "tests": [
+    {"template": "by-author", "entity": "Miłosz, Czesław", "expectCount": 10},
+    {"template": "about-person", "entity": "Miłosz, Czesław", "expectCount": 2},
+    {"template": "by-author", "entity": "Plath, Sylvia", "expectCount": 2},
+    {"template": "about-person", "entity": "Plath, Sylvia", "expectCount": 1},
+    {"template": "by-publisher-or-series", "entity": "Znak", "expectCount": 4},
+    {"template": "by-subject", "entity": "Beat Generation", "expectCount": 4},
+    {"template": "language-form", "language": "Polish", "form": "Poetry", "expectCount": 5}
+  ],
+  "testNote": "Expected counts come from the current prototype data and should be rechecked once records are verified."
+}

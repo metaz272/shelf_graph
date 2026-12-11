@@ -1,0 +1,19 @@
+# Q9. Who influenced an author, and do I own their work? (Wikidata cache, property P737)
+# Slot: {{agent}} = Agent IRI
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
+PREFIX sg:      <https://example.org/shelfgraph/>
+
+SELECT DISTINCT ?influencer ?name ?work ?title WHERE {
+  VALUES ?author { {{agent}} }
+  ?author skos:exactMatch ?wdAuthor .
+  GRAPH sg:wikidata-cache { ?wdAuthor wdt:P737 ?wdInfluencer . }
+  ?influencer skos:exactMatch ?wdInfluencer ;
+              rdfs:label ?name .
+  ?work bf:contribution/bf:agent ?influencer ;
+        bf:title/bf:mainTitle ?title .
+}
+ORDER BY ?name ?title

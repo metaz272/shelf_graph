@@ -1,0 +1,19 @@
+# Q7. What do I own in a given language (optionally a given form), and is it a translation?
+# Slots: {{language}} = Language IRI, {{formClause}} = empty text or: ?work bf:genreForm <FormIRI> .
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
+PREFIX sg:      <https://example.org/shelfgraph/>
+
+SELECT ?work ?uid ?title ?isTranslation WHERE {
+  VALUES ?lang { {{language}} }
+  ?work a bf:Work ;
+        bf:language ?lang ;
+        bf:title/bf:mainTitle ?title .
+  {{formClause}}
+  OPTIONAL { ?work dcterms:identifier ?uid }
+  BIND(EXISTS { ?work bf:translationOf ?original } AS ?isTranslation)
+}
+ORDER BY ?title

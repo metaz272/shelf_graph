@@ -1,0 +1,35 @@
+# Q6. How are two authors connected on my shelves?
+# Slots: {{agentA}}, {{agentB}} = Agent IRIs
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
+PREFIX sg:      <https://example.org/shelfgraph/>
+
+SELECT DISTINCT ?relation ?viaLabel WHERE {
+  VALUES (?a ?b) { ({{agentA}} {{agentB}}) }
+  {
+    ?w1 bf:contribution/bf:agent ?a ; bf:subject ?via .
+    ?w2 bf:contribution/bf:agent ?b ; bf:subject ?via .
+    FILTER(?via != ?a && ?via != ?b)
+    BIND("shared subject" AS ?relation)
+  } UNION {
+    ?i1 bf:instanceOf/bf:contribution/bf:agent ?a ; bf:provisionActivity/bf:agent ?via .
+    ?i2 bf:instanceOf/bf:contribution/bf:agent ?b ; bf:provisionActivity/bf:agent ?via .
+    BIND("shared publisher" AS ?relation)
+  } UNION {
+    ?via bf:contribution/bf:agent ?a , ?b .
+    BIND("co-creators of" AS ?relation)
+  } UNION {
+    ?via bf:contribution/bf:agent ?a ; bf:subject ?b .
+    BIND("A wrote about B in" AS ?relation)
+  } UNION {
+    ?via bf:contribution/bf:agent ?b ; bf:subject ?a .
+    BIND("B wrote about A in" AS ?relation)
+  }
+  OPTIONAL { ?via rdfs:label ?l1 }
+  OPTIONAL { ?via skos:prefLabel ?l2 }
+  OPTIONAL { ?via bf:title/bf:mainTitle ?l3 }
+  BIND(COALESCE(?l1, ?l2, ?l3) AS ?viaLabel)
+}

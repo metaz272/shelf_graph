@@ -1,0 +1,18 @@
+# Q4. What do I own on a given subject (including narrower subjects)?
+# Slot: {{concept}} = skos:Concept IRI
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
+PREFIX sg:      <https://example.org/shelfgraph/>
+
+SELECT DISTINCT ?work ?uid ?title WHERE {
+  VALUES ?concept { {{concept}} }
+  ?concept skos:narrower* ?c .
+  ?work a bf:Work ;
+        bf:subject ?c ;
+        bf:title/bf:mainTitle ?title .
+  OPTIONAL { ?work dcterms:identifier ?uid }
+}
+ORDER BY ?title
