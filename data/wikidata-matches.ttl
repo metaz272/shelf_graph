@@ -26,6 +26,10 @@ sg:AU0018 skos:exactMatch <http://www.wikidata.org/entity/Q2907822> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .
 
+sg:AU0028 skos:exactMatch <http://www.wikidata.org/entity/Q298703> ;
+    sg:reconciledOn "2026-12-12"^^xsd:date ;
+    sg:reconciliationStatus sg:Matched .
+
 sg:AU0033 skos:exactMatch <http://www.wikidata.org/entity/Q205739> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .

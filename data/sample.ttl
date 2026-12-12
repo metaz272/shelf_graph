@@ -1,4 +1,4 @@
-# Shelf Graph sample: 11 complete records (creator, language, form, subject, publisher).
+# Shelf Graph sample: 12 complete records (creator, language, form, subject, publisher).
 # BIBFRAME for Work/Instance/Item, SKOS for subjects. sg: is a local namespace.
 # Records are unverified transcriptions from spine photos. The Translating Neruda publisher comes from title knowledge, not the spine: confirm on the title page.
 
@@ -31,6 +31,9 @@ sg:BK0026-it a bf:Item ;
 
 sg:BK0030-it a bf:Item ;
     bf:itemOf sg:BK0030-i .
+
+sg:BK0043-it a bf:Item ;
+    bf:itemOf sg:BK0043-i .
 
 sg:BK0048-it a bf:Item ;
     bf:itemOf sg:BK0048-i .
@@ -65,6 +68,11 @@ sg:AU0018 a bf:Person ;
     rdfs:label "Codrescu, Andrei" ;
     dcterms:identifier "AU0018" ;
     skos:altLabel "Andrei Codrescu" .
+
+sg:AU0028 a bf:Person ;
+    rdfs:label "Cummings, E. E." ;
+    dcterms:identifier "AU0028" ;
+    skos:altLabel "E. E. Cummings" .
 
 sg:AU0034 a bf:Person ;
     rdfs:label "Gibbons, Dave" ;
@@ -223,6 +231,23 @@ sg:BK0030-i a bf:Instance ;
     bf:provisionActivity [ a bf:Publication ;
             bf:agent sg:PB0007 ] .
 
+sg:BK0043 a bf:Work ;
+    bf:contribution [ a bf:PrimaryContribution ;
+            bf:agent sg:AU0028 ] ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    bf:title [ a bf:Title ;
+            bf:mainTitle "No Thanks"@en ] ;
+    dcterms:identifier "BK0043" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0043-i a bf:Instance ;
+    bf:instanceOf sg:BK0043 ;
+    bf:provisionActivity [ a bf:Publication ;
+            bf:agent sg:PB0011 ] .
+
 sg:BK0048 a bf:Work ;
     bf:contribution [ a bf:PrimaryContribution ;
             bf:agent sg:AU0034 ],
@@ -306,6 +331,10 @@ sg:PB0010 a bf:Organization ;
     rdfs:label "Stanford University Press" ;
     dcterms:identifier "PB0010" .
 
+sg:PB0011 a bf:Organization ;
+    rdfs:label "Liveright Publishing Corporation" ;
+    dcterms:identifier "PB0011" .
+
 sg:SU0002 a skos:Concept ;
     dcterms:identifier "SU0002" ;
     skos:inScheme sg:scheme ;
@@ -334,8 +363,6 @@ sg:form-criticism rdfs:label "Criticism" .
 
 sg:form-graphic-adaptation rdfs:label "Graphic adaptation" .
 
-sg:form-poetry rdfs:label "Poetry" .
-
 <http://id.loc.gov/vocabulary/languages/pol> rdfs:label "Polish" .
 
 sg:AU0033 a bf:Person ;
@@ -360,6 +387,8 @@ sg:form-collected-works rdfs:label "Collected works" .
 sg:form-essays rdfs:label "Essays" .
 
 sg:form-graphic-novel rdfs:label "Graphic novel" .
+
+sg:form-poetry rdfs:label "Poetry" .
 
 sg:SU0001 a skos:Concept ;
     dcterms:identifier "SU0001" ;
