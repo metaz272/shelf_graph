@@ -2,6 +2,9 @@ name: Deploy to Pages
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Reconcile with Wikidata"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
