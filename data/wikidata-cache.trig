@@ -70,6 +70,8 @@ sg:wikidata-cache {
 
     wd:Q188176 rdfs:label "William S. Burroughs"@en .
 
+    wd:Q188385 rdfs:label "Gertrude Stein"@en .
+
     wd:Q201315 rdfs:label "Francisco Quevedo"@en .
 
     wd:Q203715 rdfs:label "Gustavo Adolfo Bécquer"@en .
@@ -82,9 +84,14 @@ sg:wikidata-cache {
 
     wd:Q2568215 rdfs:label "dirty realism"@en .
 
+    wd:Q265841 rdfs:label "Amy Lawrence Lowell"@en .
+
     wd:Q2853335 rdfs:label "Anti-poetry"@en .
 
-    wd:Q298703 rdfs:label "E. E. Cummings"@en .
+    wd:Q298703 rdfs:label "E. E. Cummings"@en ;
+        wdt:P135 wd:Q39427 ;
+        wdt:P737 wd:Q188385,
+            wd:Q265841 .
 
     wd:Q314189 rdfs:label "Lev Shestov"@en .
 
@@ -99,6 +106,8 @@ sg:wikidata-cache {
     wd:Q37767 rdfs:label "T. S. Eliot"@en .
 
     wd:Q380645 rdfs:label "Conrad Aiken"@en .
+
+    wd:Q39427 rdfs:label "surrealism"@en .
 
     wd:Q40826 rdfs:label "Knut Hamsun"@en .
 
