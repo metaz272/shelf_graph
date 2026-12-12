@@ -34,9 +34,11 @@ sg:AU0034 skos:exactMatch <http://www.wikidata.org/entity/Q445765> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .
 
-sg:AU0035 skos:exactMatch <http://www.wikidata.org/entity/Q131862304> ;
+sg:AU0035 skos:exactMatch <http://www.wikidata.org/entity/Q3195781> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .
 
-sg:AU0043 sg:reconciliationStatus sg:NeedsReview .
+sg:AU0043 skos:exactMatch <http://www.wikidata.org/entity/Q12069084> ;
+    sg:reconciledOn "2026-12-12"^^xsd:date ;
+    sg:reconciliationStatus sg:Matched .
 
