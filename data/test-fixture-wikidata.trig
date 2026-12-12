@@ -1,0 +1,29 @@
+# FAKE test fixture: synthetic IDs and relations used only to test queries Q8 and Q9.
+# Replace with a real Wikidata cache. Do not treat as facts.
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sg: <https://example.org/shelfgraph/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+
+{
+    sg:AU0001 skos:exactMatch wd:TEST_MILOSZ .
+
+    sg:AU0002 skos:exactMatch wd:TEST_NERUDA .
+
+    sg:AU0014 skos:exactMatch wd:TEST_BUKOWSKI .
+
+    sg:AU0018 skos:exactMatch wd:TEST_CODRESCU .
+}
+
+sg:wikidata-cache {
+    wd:TEST_CODRESCU wdt:P737 wd:TEST_BUKOWSKI .
+
+    wd:TEST_MILOSZ wdt:P135 wd:TEST_MOVEMENT .
+
+    wd:TEST_NERUDA wdt:P135 wd:TEST_MOVEMENT .
+
+    wd:TEST_MOVEMENT rdfs:label "Test movement" .
+}
+
