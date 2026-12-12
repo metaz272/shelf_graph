@@ -16,7 +16,7 @@ sg:AU0003 skos:exactMatch <http://www.wikidata.org/entity/Q6232917> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .
 
-sg:AU0012 sg:reconciliationStatus sg:NeedsReview .
+sg:AU0012 sg:reconciliationStatus sg:NoMatch .
 
 sg:AU0014 skos:exactMatch <http://www.wikidata.org/entity/Q76409> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
@@ -26,7 +26,9 @@ sg:AU0018 skos:exactMatch <http://www.wikidata.org/entity/Q2907822> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;
     sg:reconciliationStatus sg:Matched .
 
-sg:AU0033 sg:reconciliationStatus sg:NeedsReview .
+sg:AU0033 skos:exactMatch <http://www.wikidata.org/entity/Q205739> ;
+    sg:reconciledOn "2026-12-12"^^xsd:date ;
+    sg:reconciliationStatus sg:Matched .
 
 sg:AU0034 skos:exactMatch <http://www.wikidata.org/entity/Q445765> ;
     sg:reconciledOn "2026-12-12"^^xsd:date ;

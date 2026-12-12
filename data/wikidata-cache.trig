@@ -6,6 +6,8 @@
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 
 sg:wikidata-cache {
+    wd:Q205739 wdt:P737 wd:Q188176 .
+
     wd:Q34189 wdt:P737 wd:Q173767,
             wd:Q201315,
             wd:Q203715,
@@ -65,6 +67,8 @@ sg:wikidata-cache {
     wd:Q187166 rdfs:label "Antonin Artaud"@en .
 
     wd:Q187765 rdfs:label "Henry Miller"@en .
+
+    wd:Q188176 rdfs:label "William S. Burroughs"@en .
 
     wd:Q201315 rdfs:label "Francisco Quevedo"@en .
 
