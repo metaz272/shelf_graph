@@ -2,8 +2,8 @@
 """Reconcile catalog people against Wikidata and cache a few properties.
 
 Reads   data/sample.ttl, optional data/wikidata-overrides.csv (columns: uid,qid)
-Writes  data/wikidata-matches.ttl     skos:exactMatch links + reconciliation status
-        data/wikidata-cache.trig      movement (P135) and influenced-by (P737) facts
+Writes  data/wikidata-matches.ttl      skos:exactMatch links + reconciliation status
+        data/wikidata-cache.trig       movement (P135) and influenced-by (P737) facts
         data/reconciliation-review.csv candidates for people needing a human decision
 
 A person is matched automatically only when exactly one human on Wikidata has an
@@ -18,32 +18,54 @@ from rdflib.namespace import SKOS
 SG = Namespace("https://example.org/shelfgraph/")
 BF = Namespace("http://id.loc.gov/ontologies/bibframe/")
 WD = Namespace("http://www.wikidata.org/entity/")
-API, SPARQL = "https://www.wikidata.org/w/api.php", "https://query.wikidata.org/sparql"
-HEAD = {"User-Agent": "shelf-graph/0.1 (personal library catalog; reconciliation script)"}
+WDT = Namespace("http://www.wikidata.org/prop/direct/")
+API = "https://www.wikidata.org/w/api.php"
+HEAD = {"User-Agent": "shelf-graph/0.1 (https://github.com/metaz272/shelf_graph; personal library catalog)"}
 PROPS = ["P135", "P737"]  # movement, influenced by
+PAUSE = 1.0               # seconds between calls, to stay polite
 
 
-def get(url, **params):
-    r = requests.get(url, params=params, headers=HEAD, timeout=30)
-    r.raise_for_status()
-    time.sleep(0.3)
-    return r.json()
+def get(**params):
+    """Call the Wikidata API, retrying politely on rate limits and server errors."""
+    for attempt in range(6):
+        try:
+            r = requests.get(API, params=params, headers=HEAD, timeout=30)
+        except (requests.ConnectionError, requests.Timeout):
+            time.sleep(min(2 ** attempt * 3, 60))
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            ra = r.headers.get("Retry-After", "")
+            wait = int(ra) if ra.isdigit() else 2 ** attempt * 3
+            print(f"Wikidata returned {r.status_code}; waiting {min(wait, 60)}s", flush=True)
+            time.sleep(min(wait, 60))
+            continue
+        r.raise_for_status()
+        time.sleep(PAUSE)
+        return r.json()
+    raise RuntimeError("Wikidata kept refusing requests; try again later")
 
 
 def search(name):
-    d = get(API, action="wbsearchentities", search=name, language="en", type="item", limit=7, format="json")
+    d = get(action="wbsearchentities", search=name, language="en", type="item", limit=7, format="json")
     return [{"id": x["id"], "label": x.get("label", ""), "description": x.get("description", "")} for x in d.get("search", [])]
 
 
-def sparql(q):
-    return get(SPARQL, query=q, format="json")["results"]["bindings"]
+def entities(ids, props):
+    out = {}
+    ids = sorted(set(ids))
+    for i in range(0, len(ids), 50):
+        d = get(action="wbgetentities", ids="|".join(ids[i:i + 50]), props=props, languages="en", format="json")
+        out.update(d.get("entities", {}))
+    return out
 
 
-def humans(ids):
-    if not ids:
-        return set()
-    q = "SELECT ?i WHERE { VALUES ?i { %s } ?i wdt:P31 wd:Q5 }" % " ".join("wd:" + i for i in ids)
-    return {b["i"]["value"].rsplit("/", 1)[1] for b in sparql(q)}
+def claim_ids(entity, prop):
+    ids = []
+    for c in entity.get("claims", {}).get(prop, []):
+        v = (c.get("mainsnak", {}).get("datavalue") or {}).get("value")
+        if isinstance(v, dict) and "id" in v:
+            ids.append(v["id"])
+    return ids
 
 
 def people(g):
@@ -58,15 +80,24 @@ def main(root):
     if over_file.exists():
         with over_file.open(encoding="utf-8") as f:
             over = {r["uid"].strip(): r["qid"].strip() for r in csv.DictReader(f) if r.get("qid")}
-    matched, review = {}, []
+
+    # 1. search once per person
+    todo = []
     for uri, name in people(g):
         uid = str(uri).rsplit("/", 1)[1]
-        if uid in over:
+        todo.append((uri, uid, name, None if uid in over else search(name)))
+
+    # 2. one batched lookup of every candidate (and override) to learn who is human and what they link to
+    ids = [c["id"] for *_, cands in todo for c in (cands or [])] + list(over.values())
+    ents = entities(ids, "claims")
+    human = {i for i, e in ents.items() if "Q5" in claim_ids(e, "P31")}
+
+    matched, review = {}, []
+    for uri, uid, name, cands in todo:
+        if cands is None:
             matched[uri] = (over[uid], name)
             continue
-        cands = search(name)
-        hum = humans([c["id"] for c in cands])
-        cands = [c for c in cands if c["id"] in hum]
+        cands = [c for c in cands if c["id"] in human]
         exact = [c for c in cands if c["label"].lower() == name.lower()]
         if len(exact) == 1:
             matched[uri] = (exact[0]["id"], name)
@@ -85,20 +116,21 @@ def main(root):
     (root / "data" / "wikidata-matches.ttl").write_text(
         "# Generated by scripts/reconcile_wikidata.py\n\n" + m.serialize(format="turtle"), encoding="utf-8")
 
+    # 3. cache movement / influence facts for matched people, with labels for the targets
     ds = Dataset()
-    ds.bind("sg", SG); ds.bind("wd", WD); ds.bind("rdfs", RDFS)
-    ds.bind("wdt", Namespace("http://www.wikidata.org/prop/direct/"))
+    ds.bind("sg", SG); ds.bind("wd", WD); ds.bind("rdfs", RDFS); ds.bind("wdt", WDT)
     cache = ds.graph(SG["wikidata-cache"])
-    qids = sorted({q for q, _ in matched.values()})
-    if qids:
-        q = ("SELECT ?s ?p ?o ?oLabel WHERE { VALUES ?s { %s } VALUES ?p { %s } ?s ?p ?o . "
-             'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }'
-             % (" ".join("wd:" + x for x in qids), " ".join("wdt:" + p for p in PROPS)))
-        for b in sparql(q):
-            o = URIRef(b["o"]["value"])
-            cache.add((URIRef(b["s"]["value"]), URIRef(b["p"]["value"]), o))
-            if "oLabel" in b:
-                cache.add((o, RDFS.label, Literal(b["oLabel"]["value"], lang="en")))
+    targets = set()
+    for qid, _ in matched.values():
+        for prop in PROPS:
+            for t in claim_ids(ents.get(qid, {}), prop):
+                cache.add((WD[qid], WDT[prop], WD[t]))
+                targets.add(t)
+    if targets:
+        for t, e in entities(targets, "labels").items():
+            lab = e.get("labels", {}).get("en", {}).get("value")
+            if lab:
+                cache.add((WD[t], RDFS.label, Literal(lab, lang="en")))
     (root / "data" / "wikidata-cache.trig").write_text(
         "# Generated by scripts/reconcile_wikidata.py (data from Wikidata, CC0)\n\n" + ds.serialize(format="trig"), encoding="utf-8")
 
