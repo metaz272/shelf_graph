@@ -1,3 +1,5 @@
+<img width="4032" height="3024" alt="IMG_3363 2" src="https://github.com/user-attachments/assets/1479376d-b772-4bcb-ac41-531e71de5536" />
+<img width="4032" height="3024" alt="IMG_3362 2" src="https://github.com/user-attachments/assets/7b1e307c-584a-44fa-8237-a41f334bb434" />
 # Shelf Graph
 
 A personal library catalog built as a linked-data graph. It has a browsable catalog with an interactive graph (`index.html`), a natural-language question page that runs real SPARQL in the browser (`query.html`), and an RDF model with validation and Wikidata links. Everything is static and free to host on GitHub Pages.
