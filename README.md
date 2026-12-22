@@ -1,8 +1,8 @@
-<img width="4032" height="3024" alt="IMG_3363 2" src="https://github.com/user-attachments/assets/1479376d-b772-4bcb-ac41-531e71de5536" />
-<img width="4032" height="3024" alt="IMG_3362 2" src="https://github.com/user-attachments/assets/7b1e307c-584a-44fa-8237-a41f334bb434" />
 # Shelf Graph
 
 A personal library catalog built as a linked-data graph. It has a browsable catalog with an interactive graph (`index.html`), a natural-language question page that runs real SPARQL in the browser (`query.html`), and an RDF model with validation and Wikidata links. Everything is static and free to host on GitHub Pages.
+
+**Version:** 2.0 (compact model). See `CHANGELOG.md`.
 
 **Status:** prototype. All records are unverified transcriptions from spine photos. Built with AI assistance (Claude).
 
@@ -10,8 +10,8 @@ A personal library catalog built as a linked-data graph. It has a browsable cata
 
 | Layer | What it does | Files |
 |---|---|---|
-| Catalog app | Table and graph over ~55 records, with UIDs, zoom, pan, draggable nodes and a stable full-graph layout | `index.html` |
-| RDF data | 12 complete records modeled in BIBFRAME and SKOS | `data/sample.ttl` |
+| Catalog app | Table and graph over 63 records, with UIDs, zoom, pan, draggable nodes and a stable full-graph layout | `index.html` |
+| RDF data | 12 complete records in the compact model (used by the ask page); all 63 records in `catalog-full.ttl` | `data/sample.ttl`, `data/catalog-full.ttl` |
 | Validation | SHACL shapes that define a complete record | `shapes/shelf-shapes.ttl` |
 | External links | Wikidata matches plus a cache of movement and influence facts | `data/wikidata-*.ttl/.trig`, `data/wikidata-overrides.csv`, `data/authority-links.json` |
 | Query templates | 10 competency questions as SPARQL files | `queries/*.rq`, `templates.json` |
@@ -21,7 +21,7 @@ A personal library catalog built as a linked-data graph. It has a browsable cata
 
 | Area | Used |
 |---|---|
-| Bibliographic model | BIBFRAME 2.0 (Work, Instance, Item); RDA-style element names in the web UI |
+| Bibliographic model | BIBFRAME 2.0 Work class with Dublin Core Terms (creator, publisher), RDF Schema labels for titles; RDA-style element names in the web UI |
 | Subjects | SKOS concepts (working labels, not LCSH) |
 | Identifiers | Local UIDs: BK (book), AU (author), SU (subject), PB (publisher), SR (series) |
 | Validation | SHACL, run with pySHACL |
@@ -34,7 +34,7 @@ A personal library catalog built as a linked-data graph. It has a browsable cata
 
 1. **Capture:** two shelves were photographed and titles transcribed from the spines (AI-assisted).
 2. **Prototype:** a web catalog was created with UIDs, last-name-first author headings, and a relationship graph with zoom, pan and draggable nodes.
-3. **Model:** a curated subset was converted to RDF using BIBFRAME and SKOS. Only complete records (creator, language, form, subject, publisher) were kept.
+3. **Model:** a curated subset was converted to RDF using a compact model (BIBFRAME Work, Dublin Core, SKOS). Only complete records (creator, language, form, subject, publisher) were kept.
 4. **Validate:** SHACL shapes define a complete record; the sample passes, and an incomplete test record is rejected.
 5. **Link:** a GitHub Actions workflow searches Wikidata for each person. It matches automatically only on a single exact human match. Others go to a review file, and decisions go in `data/wikidata-overrides.csv`. For matched people it also records direct VIAF, Library of Congress and Wikipedia links when Wikidata has them (`data/authority-links.json`); otherwise the pages fall back to search links.
 6. **Query:** ten SPARQL query templates were generated with AI assistance from the competency questions, with test cases in `templates.json`.
@@ -45,9 +45,10 @@ Code, queries and shapes were generated with AI assistance (Claude) and checked 
 
 ## 4. Data model
 
-- **Work** is the text; **Instance** is the edition (carries the publisher); **Item** is the physical copy on the shelf.
+- **Work** is the only bibliographic class. It carries its title (`rdfs:label`), creators (`dcterms:creator`), publisher (`dcterms:publisher`), language, form, subjects, series, UID and verification status.
 - **Agents** (people, organizations) are linked from a Work by creator, or by subject when the work is about them.
 - **Subjects** are SKOS concepts; **Series** link to Works.
+- **Compact by design (v2):** the Instance, Item, Title and Contribution nodes of v1 were removed. A personal catalog has no editions or separate copies to tell apart, so this gives about a third fewer triples and titles that tools can display. Trade-off: editions and translations are not modeled separately.
 
 **Identifiers and URIs (design decision)**
 - Persistent, resolvable URIs were deliberately not adopted. This is a single-owner catalog on static hosting, with no service to resolve identifiers or serve linked data.
@@ -62,7 +63,7 @@ Code, queries and shapes were generated with AI assistance (Claude) and checked 
 3. The question is normalized (lowercase, accents removed) and entity mentions are found, longest first.
 4. Each template is scored: the slot types it needs must be present, plus keyword cues from its trigger phrases. Ties go to the template that uses the most mentions.
 5. The entity IRIs are filled into the template's `.rq` file.
-6. The query runs and the results are shown with the SPARQL and any other readings. Clicking a result row opens a detail panel (record, connections, external links) built from the same graph.
+6. The query runs and the results are shown with the SPARQL and any other readings. A **Copy SPARQL** button copies the exact query that ran. Clicking a result row opens a detail panel (record, connections, external links) built from the same graph.
 
 No language model is involved at query time. Example, "Who influenced Bukowski that I own?": the query follows Bukowski's link to his Wikidata item, reads his cached "influenced by" list, keeps only influencers that are also linked to an author in your catalog, then returns that author's works (E. E. Cummings, *No Thanks*).
 
@@ -98,9 +99,10 @@ If adding AI-written queries: give the model the class and property list, allow 
 
 ## 9. Known limits
 
-- The RDF sample has 12 records; the web catalog has ~55.
+- The ask page reads the 12-record sample; the web catalog and `data/catalog-full.ttl` have all 63 records, 47 of which have no publisher yet.
 - The publisher of *Translating Neruda* comes from title knowledge, not the spine.
 - Subjects are working labels, not LCSH.
+- Editions, translations and individual copies are not modeled (v2).
 - No OWL reasoning is used; inference is limited to SPARQL property paths such as `skos:narrower*`.
 - The question page covers ten question shapes, for any entity in the data.
 - Wikidata facts are claims from a snapshot dated 2026-12-12.
@@ -113,7 +115,8 @@ If adding AI-written queries: give the model the class and property list, allow 
 index.html                  catalog + graph
 query.html                  ask questions
 templates.json              question templates and tests
-data/                       sample.ttl, wikidata-matches.ttl, wikidata-cache.trig,
+CHANGELOG.md                version history
+data/                       sample.ttl, catalog-full.ttl, wikidata-matches.ttl, wikidata-cache.trig,
                             wikidata-overrides.csv, reconciliation-review.csv
 shapes/shelf-shapes.ttl     SHACL
 queries/q01..q10-*.rq       SPARQL templates
@@ -137,4 +140,6 @@ scripts/reconcile_wikidata.py
 - Movement and influence queries untestable before real Wikidata data existed
 - Browser-side database not testable in the build environment
 - VIAF and Library of Congress links opening search pages
-
+- Site serving stale data after reconciliation updated the repository
+- Titles hidden behind nested resources, so database browsers showed only identifiers
+- Model heavier than a personal catalog needs

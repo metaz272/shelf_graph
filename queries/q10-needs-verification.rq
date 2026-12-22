@@ -7,10 +7,10 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
 PREFIX sg:      <https://example.org/shelfgraph/>
 
-SELECT ?uid ?title ?status WHERE {
+SELECT ?work ?uid ?title ?status WHERE {
   ?work a bf:Work ;
         sg:verificationStatus ?status ;
-        bf:title/bf:mainTitle ?title .
+        rdfs:label ?title .
   OPTIONAL { ?work dcterms:identifier ?uid }
   FILTER(?status != sg:Verified)
 }

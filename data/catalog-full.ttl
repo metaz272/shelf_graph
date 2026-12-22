@@ -1,0 +1,1140 @@
+# Shelf Graph v2 (compact model): all 63 records
+# Model: bf:Work with Dublin Core creator/publisher, BIBFRAME subject/language/form/series, SKOS subjects. No Instance, Item, Title or Contribution nodes.
+# Namespace sg: is a placeholder (https://example.org/shelfgraph/). Every record is an unverified transcription from spine photos.
+# sg:missingField marks records with no creator or publisher; records with no creator are NeedsReview.
+# No blank nodes: loading the file twice creates no duplicates. Load it instead of any v1 catalog file, not in addition.
+
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sg: <https://example.org/shelfgraph/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+sg:BK0001 a bf:Work ;
+    rdfs:label "The Captain’s Verses"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0002 ;
+    dcterms:identifier "BK0001" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0002 a bf:Work ;
+    rdfs:label "Selected Poems"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0002 ;
+    dcterms:identifier "BK0002" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0003 a bf:Work ;
+    rdfs:label "Translating Neruda"@en ;
+    bf:genreForm sg:form-criticism ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0002,
+        sg:SU0003,
+        sg:SU0010 ;
+    dcterms:creator sg:AU0003 ;
+    dcterms:identifier "BK0003" ;
+    dcterms:publisher sg:PB0010 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0004 a bf:Work ;
+    rdfs:label "The Selected Poetry of Rainer Maria Rilke"@en ;
+    bf:genreForm sg:form-poetry-translation ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0010 ;
+    dcterms:creator sg:AU0004 ;
+    dcterms:identifier "BK0004" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0005 a bf:Work ;
+    rdfs:label "Chodzę i pytam"@pl ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0003 ;
+    dcterms:creator sg:AU0005 ;
+    dcterms:identifier "BK0005" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0006 a bf:Work ;
+    rdfs:label "Conversations with Czesław Miłosz"@en ;
+    bf:genreForm sg:form-interviews ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0001,
+        sg:SU0001 ;
+    dcterms:creator sg:AU0006,
+        sg:AU0007 ;
+    dcterms:identifier "BK0006" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0007 a bf:Work ;
+    rdfs:label "Kontynenty"@pl ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0007" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0008 a bf:Work ;
+    rdfs:label "Przygody młodego umysłu"@pl ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0008" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0009 a bf:Work ;
+    rdfs:label "Druga przestrzeń"@pl ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0003 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0009" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0010 a bf:Work ;
+    rdfs:label "Utwory poetyckie"@pl ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0003 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0010" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0011 a bf:Work ;
+    rdfs:label "Miłosz’s ABC’s"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0011" ;
+    dcterms:publisher sg:PB0005 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0012 a bf:Work ;
+    rdfs:label "The Witness of Poetry"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0012" ;
+    dcterms:publisher sg:PB0006 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0013 a bf:Work ;
+    rdfs:label "Zaczynając od moich ulic"@pl ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0013" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0014 a bf:Work ;
+    rdfs:label "Historia literatury polskiej"@pl ;
+    bf:genreForm sg:form-literary-history ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0014" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0015 a bf:Work ;
+    rdfs:label "Rok myśliwego"@pl ;
+    bf:genreForm sg:form-diary ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0015" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0016 a bf:Work ;
+    rdfs:label "Traktat moralny / Traktat poetycki"@pl ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0003 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0016" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0017 a bf:Work ;
+    rdfs:label "Rozmowy z Czesławem Miłoszem"@pl ;
+    bf:genreForm sg:form-interviews ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:AU0001,
+        sg:SU0001 ;
+    dcterms:identifier "BK0017" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "creator",
+        "publisher" ;
+    sg:verificationStatus sg:NeedsReview .
+
+sg:BK0018 a bf:Work ;
+    rdfs:label "Poezja i duch uogólnienia"@pl ;
+    bf:genreForm sg:form-criticism ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0008 ;
+    dcterms:identifier "BK0018" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0019 a bf:Work ;
+    rdfs:label "Obrona żarliwości"@pl ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0009 ;
+    dcterms:identifier "BK0019" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0020 a bf:Work ;
+    rdfs:label "Droga przez mękę"@pl ;
+    bf:genreForm sg:form-novel-translation ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0012 ;
+    dcterms:creator sg:AU0010 ;
+    dcterms:identifier "BK0020" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0021 a bf:Work ;
+    rdfs:label "Piotr Pierwszy"@pl ;
+    bf:genreForm sg:form-novel-translation ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0012 ;
+    dcterms:creator sg:AU0010 ;
+    dcterms:identifier "BK0021" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0022 a bf:Work ;
+    rdfs:label "On the Road"@en ;
+    bf:genreForm sg:form-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002 ;
+    dcterms:creator sg:AU0011 ;
+    dcterms:identifier "BK0022" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0023 a bf:Work ;
+    rdfs:label "On the Road / The Dharma Bums / The Subterraneans"@en ;
+    bf:genreForm sg:form-novels-omnibus ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002 ;
+    dcterms:creator sg:AU0011 ;
+    dcterms:identifier "BK0023" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0024 a bf:Work ;
+    rdfs:label "Women of the Beat Generation"@en ;
+    bf:genreForm sg:form-biography ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002,
+        sg:SU0011 ;
+    dcterms:creator sg:AU0012 ;
+    dcterms:identifier "BK0024" ;
+    dcterms:publisher sg:PB0004 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0025 a bf:Work ;
+    rdfs:label "The Rolling Stone Book of the Beats"@en ;
+    bf:genreForm sg:form-anthology ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002 ;
+    dcterms:creator sg:AU0013 ;
+    dcterms:identifier "BK0025" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0026 a bf:Work ;
+    rdfs:label "The Last Night of the Earth Poems"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0014 ;
+    dcterms:identifier "BK0026" ;
+    dcterms:publisher sg:PB0002 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0027 a bf:Work ;
+    rdfs:label "Handbook of Poetic Forms"@en ;
+    bf:genreForm sg:form-reference ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0015 ;
+    dcterms:identifier "BK0027" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0028 a bf:Work ;
+    rdfs:label "The Other Voice"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0016 ;
+    dcterms:identifier "BK0028" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0029 a bf:Work ;
+    rdfs:label "The Government of the Tongue"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0017 ;
+    dcterms:identifier "BK0029" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0030 a bf:Work ;
+    rdfs:label "Up Late: American Poetry Since 1970"@en ;
+    bf:genreForm sg:form-anthology ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0018 ;
+    dcterms:identifier "BK0030" ;
+    dcterms:publisher sg:PB0007 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0031 a bf:Work ;
+    rdfs:label "Road Scholar"@en ;
+    bf:genreForm sg:form-memoir ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0011 ;
+    dcterms:creator sg:AU0018 ;
+    dcterms:identifier "BK0031" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0032 a bf:Work ;
+    rdfs:label "Arthur Miller’s Collected Plays"@en ;
+    bf:genreForm sg:form-plays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0005 ;
+    dcterms:creator sg:AU0019 ;
+    dcterms:identifier "BK0032" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0033 a bf:Work ;
+    rdfs:label "The Collected Poems"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0020 ;
+    dcterms:identifier "BK0033" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0034 a bf:Work ;
+    rdfs:label "Rough Magic"@en ;
+    bf:genreForm sg:form-biography ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0020,
+        sg:SU0011 ;
+    dcterms:creator sg:AU0021 ;
+    dcterms:identifier "BK0034" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0035 a bf:Work ;
+    rdfs:label "The Journals of Sylvia Plath"@en ;
+    bf:genreForm sg:form-journals ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0011 ;
+    dcterms:creator sg:AU0020 ;
+    dcterms:identifier "BK0035" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0036 a bf:Work ;
+    rdfs:label "Selected Poems"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0022 ;
+    dcterms:identifier "BK0036" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0037 a bf:Work ;
+    rdfs:label "Dead Man’s Cell Phone"@en ;
+    bf:genreForm sg:form-play ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0005 ;
+    dcterms:creator sg:AU0023 ;
+    dcterms:identifier "BK0037" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0038 a bf:Work ;
+    rdfs:label "In the Next Room"@en ;
+    bf:genreForm sg:form-play ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0005 ;
+    dcterms:creator sg:AU0023 ;
+    dcterms:identifier "BK0038" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0039 a bf:Work ;
+    rdfs:label "Bromba i inni"@pl ;
+    bf:genreForm sg:form-fiction ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0024 ;
+    dcterms:identifier "BK0039" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0040 a bf:Work ;
+    rdfs:label "Sailing Alone Around the Room"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0025 ;
+    dcterms:identifier "BK0040" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0041 a bf:Work ;
+    rdfs:label "Mother"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0026 ;
+    dcterms:identifier "BK0041" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0042 a bf:Work ;
+    rdfs:label "Mini-wykłady o maxi-sprawach"@pl ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0027 ;
+    dcterms:identifier "BK0042" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0043 a bf:Work ;
+    rdfs:label "No Thanks"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0028 ;
+    dcterms:identifier "BK0043" ;
+    dcterms:publisher sg:PB0011 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0044 a bf:Work ;
+    rdfs:label "Magritte"@en ;
+    bf:genreForm sg:form-art-monograph ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0008 ;
+    dcterms:creator sg:AU0029 ;
+    dcterms:identifier "BK0044" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0045 a bf:Work ;
+    rdfs:label "Hotel Insomnia"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0030 ;
+    dcterms:identifier "BK0045" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0046 a bf:Work ;
+    rdfs:label "Barbarzyńca w ogrodzie"@pl ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0031 ;
+    dcterms:identifier "BK0046" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0047 a bf:Work ;
+    rdfs:label "Chwila"@pl ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001,
+        sg:SU0003 ;
+    dcterms:creator sg:AU0032 ;
+    dcterms:identifier "BK0047" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0048 a bf:Work ;
+    rdfs:label "Watchmen"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0033,
+        sg:AU0034 ;
+    dcterms:identifier "BK0048" ;
+    dcterms:publisher sg:PB0003 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0049 a bf:Work ;
+    rdfs:label "Saga of the Swamp Thing (Books 1–6)"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0033 ;
+    dcterms:identifier "BK0049" ;
+    dcterms:publisher sg:PB0003 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0050 a bf:Work ;
+    rdfs:label "The League of Extraordinary Gentlemen"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0033,
+        sg:AU0035 ;
+    dcterms:identifier "BK0050" ;
+    dcterms:publisher sg:PB0003 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0051 a bf:Work ;
+    rdfs:label "Akira, vol. 1"@en ;
+    bf:genreForm sg:form-manga ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0036 ;
+    dcterms:identifier "BK0051" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0052 a bf:Work ;
+    rdfs:label "Maus"@en ;
+    bf:genreForm sg:form-graphic-memoir ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006,
+        sg:SU0011 ;
+    dcterms:creator sg:AU0037 ;
+    dcterms:identifier "BK0052" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0053 a bf:Work ;
+    rdfs:label "The Complete Calvin and Hobbes"@en ;
+    bf:genreForm sg:form-comic-strip-collection ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006,
+        sg:SU0007 ;
+    dcterms:creator sg:AU0038 ;
+    dcterms:identifier "BK0053" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0054 a bf:Work ;
+    rdfs:label "Mom’s Cancer"@en ;
+    bf:genreForm sg:form-graphic-memoir ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006,
+        sg:SU0011 ;
+    dcterms:creator sg:AU0039 ;
+    dcterms:identifier "BK0054" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0055 a bf:Work ;
+    rdfs:label "The Cartoon History of the Universe"@en ;
+    bf:genreForm sg:form-graphic-history ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0040 ;
+    dcterms:identifier "BK0055" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0056 a bf:Work ;
+    rdfs:label "Julius Knipl, Real Estate Photographer"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0041 ;
+    dcterms:identifier "BK0056" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0057 a bf:Work ;
+    rdfs:label "America (The Book)"@en ;
+    bf:genreForm sg:form-satire ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0007 ;
+    dcterms:creator sg:AU0042 ;
+    dcterms:identifier "BK0057" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0058 a bf:Work ;
+    rdfs:label "Our Dumb Century"@en ;
+    bf:genreForm sg:form-satire ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0007 ;
+    dcterms:creator sg:AU0047 ;
+    dcterms:identifier "BK0058" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0059 a bf:Work ;
+    rdfs:label "Constitution Illustrated"@en ;
+    bf:genreForm sg:form-graphic-adaptation ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0043 ;
+    dcterms:identifier "BK0059" ;
+    dcterms:publisher sg:PB0008 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0060 a bf:Work ;
+    rdfs:label "The Americans"@en ;
+    bf:genreForm sg:form-photobook ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0008,
+        sg:SU0009 ;
+    dcterms:creator sg:AU0044 ;
+    dcterms:identifier "BK0060" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0061 a bf:Work ;
+    rdfs:label "The Complete Crumb Comics"@en ;
+    bf:genreForm sg:form-comics-collection ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0045 ;
+    dcterms:identifier "BK0061" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:BK0062 a bf:Work ;
+    rdfs:label "The Art of Star Wars: The Mandalorian"@en ;
+    bf:genreForm sg:form-art-book ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0008 ;
+    dcterms:identifier "BK0062" ;
+    dcterms:publisher sg:PB0009 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "creator" ;
+    sg:verificationStatus sg:NeedsReview .
+
+sg:BK0063 a bf:Work ;
+    rdfs:label "Adventure Time Encyclopedia"@en ;
+    bf:genreForm sg:form-reference ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0046 ;
+    dcterms:identifier "BK0063" ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:missingField "publisher" ;
+    sg:verificationStatus sg:Unverified .
+
+sg:AU0003 a bf:Person ;
+    rdfs:label "Felstiner, John" ;
+    dcterms:identifier "AU0003" ;
+    skos:altLabel "John Felstiner" .
+
+sg:AU0004 a bf:Person ;
+    rdfs:label "Rilke, Rainer Maria" ;
+    dcterms:identifier "AU0004" ;
+    skos:altLabel "Rainer Maria Rilke" .
+
+sg:AU0005 a bf:Person ;
+    rdfs:label "Wojaczek, Rafał" ;
+    dcterms:identifier "AU0005" ;
+    skos:altLabel "Rafał Wojaczek" .
+
+sg:AU0006 a bf:Person ;
+    rdfs:label "Czarnecka, Ewa" ;
+    dcterms:identifier "AU0006" ;
+    skos:altLabel "Ewa Czarnecka" .
+
+sg:AU0007 a bf:Person ;
+    rdfs:label "Fiut, Aleksander" ;
+    dcterms:identifier "AU0007" ;
+    skos:altLabel "Aleksander Fiut" .
+
+sg:AU0008 a bf:Person ;
+    rdfs:label "Barańczak, Stanisław" ;
+    dcterms:identifier "AU0008" ;
+    skos:altLabel "Stanisław Barańczak" .
+
+sg:AU0009 a bf:Person ;
+    rdfs:label "Zagajewski, Adam" ;
+    dcterms:identifier "AU0009" ;
+    skos:altLabel "Adam Zagajewski" .
+
+sg:AU0012 a bf:Person ;
+    rdfs:label "Knight, Brenda" ;
+    dcterms:identifier "AU0012" ;
+    skos:altLabel "Brenda Knight" .
+
+sg:AU0013 a bf:Person ;
+    rdfs:label "George-Warren, Holly" ;
+    dcterms:identifier "AU0013" ;
+    skos:altLabel "Holly George-Warren" .
+
+sg:AU0014 a bf:Person ;
+    rdfs:label "Bukowski, Charles" ;
+    dcterms:identifier "AU0014" ;
+    skos:altLabel "Charles Bukowski" .
+
+sg:AU0015 a bf:Person ;
+    rdfs:label "Padgett, Ron" ;
+    dcterms:identifier "AU0015" ;
+    skos:altLabel "Ron Padgett" .
+
+sg:AU0016 a bf:Person ;
+    rdfs:label "Paz, Octavio" ;
+    dcterms:identifier "AU0016" ;
+    skos:altLabel "Octavio Paz" .
+
+sg:AU0017 a bf:Person ;
+    rdfs:label "Heaney, Seamus" ;
+    dcterms:identifier "AU0017" ;
+    skos:altLabel "Seamus Heaney" .
+
+sg:AU0019 a bf:Person ;
+    rdfs:label "Miller, Arthur" ;
+    dcterms:identifier "AU0019" ;
+    skos:altLabel "Arthur Miller" .
+
+sg:AU0021 a bf:Person ;
+    rdfs:label "Alexander, Paul" ;
+    dcterms:identifier "AU0021" ;
+    skos:altLabel "Paul Alexander" .
+
+sg:AU0022 a bf:Person ;
+    rdfs:label "Harrison, Tony" ;
+    dcterms:identifier "AU0022" ;
+    skos:altLabel "Tony Harrison" .
+
+sg:AU0024 a bf:Person ;
+    rdfs:label "Wojtyszko, Maciej" ;
+    dcterms:identifier "AU0024" ;
+    skos:altLabel "Maciej Wojtyszko" .
+
+sg:AU0025 a bf:Person ;
+    rdfs:label "Collins, Billy" ;
+    dcterms:identifier "AU0025" ;
+    skos:altLabel "Billy Collins" .
+
+sg:AU0026 a bf:Person ;
+    rdfs:label "Angelou, Maya" ;
+    dcterms:identifier "AU0026" ;
+    skos:altLabel "Maya Angelou" .
+
+sg:AU0027 a bf:Person ;
+    rdfs:label "Kołakowski, Leszek" ;
+    dcterms:identifier "AU0027" ;
+    skos:altLabel "Leszek Kołakowski" .
+
+sg:AU0028 a bf:Person ;
+    rdfs:label "Cummings, E. E." ;
+    dcterms:identifier "AU0028" ;
+    skos:altLabel "E. E. Cummings" .
+
+sg:AU0029 a bf:Person ;
+    rdfs:label "Gablik, Suzi" ;
+    dcterms:identifier "AU0029" ;
+    skos:altLabel "Suzi Gablik" .
+
+sg:AU0030 a bf:Person ;
+    rdfs:label "Simic, Charles" ;
+    dcterms:identifier "AU0030" ;
+    skos:altLabel "Charles Simic" .
+
+sg:AU0031 a bf:Person ;
+    rdfs:label "Herbert, Zbigniew" ;
+    dcterms:identifier "AU0031" ;
+    skos:altLabel "Zbigniew Herbert" .
+
+sg:AU0032 a bf:Person ;
+    rdfs:label "Szymborska, Wisława" ;
+    dcterms:identifier "AU0032" ;
+    skos:altLabel "Wisława Szymborska" .
+
+sg:AU0034 a bf:Person ;
+    rdfs:label "Gibbons, Dave" ;
+    dcterms:identifier "AU0034" ;
+    skos:altLabel "Dave Gibbons" .
+
+sg:AU0035 a bf:Person ;
+    rdfs:label "O’Neill, Kevin" ;
+    dcterms:identifier "AU0035" ;
+    skos:altLabel "Kevin O’Neill" .
+
+sg:AU0036 a bf:Person ;
+    rdfs:label "Otomo, Katsuhiro" ;
+    dcterms:identifier "AU0036" ;
+    skos:altLabel "Katsuhiro Otomo" .
+
+sg:AU0037 a bf:Person ;
+    rdfs:label "Spiegelman, Art" ;
+    dcterms:identifier "AU0037" ;
+    skos:altLabel "Art Spiegelman" .
+
+sg:AU0038 a bf:Person ;
+    rdfs:label "Watterson, Bill" ;
+    dcterms:identifier "AU0038" ;
+    skos:altLabel "Bill Watterson" .
+
+sg:AU0039 a bf:Person ;
+    rdfs:label "Fies, Brian" ;
+    dcterms:identifier "AU0039" ;
+    skos:altLabel "Brian Fies" .
+
+sg:AU0040 a bf:Person ;
+    rdfs:label "Gonick, Larry" ;
+    dcterms:identifier "AU0040" ;
+    skos:altLabel "Larry Gonick" .
+
+sg:AU0041 a bf:Person ;
+    rdfs:label "Katchor, Ben" ;
+    dcterms:identifier "AU0041" ;
+    skos:altLabel "Ben Katchor" .
+
+sg:AU0042 a bf:Person ;
+    rdfs:label "Stewart, Jon" ;
+    dcterms:identifier "AU0042" ;
+    skos:altLabel "Jon Stewart" .
+
+sg:AU0043 a bf:Person ;
+    rdfs:label "Sikoryak, R." ;
+    dcterms:identifier "AU0043" ;
+    skos:altLabel "R. Sikoryak" .
+
+sg:AU0044 a bf:Person ;
+    rdfs:label "Frank, Robert" ;
+    dcterms:identifier "AU0044" ;
+    skos:altLabel "Robert Frank" .
+
+sg:AU0045 a bf:Person ;
+    rdfs:label "Crumb, R." ;
+    dcterms:identifier "AU0045" ;
+    skos:altLabel "R. Crumb" .
+
+sg:AU0046 a bf:Person ;
+    rdfs:label "Olson, Martin" ;
+    dcterms:identifier "AU0046" ;
+    skos:altLabel "Martin Olson" .
+
+sg:AU0047 a bf:Organization ;
+    rdfs:label "The Onion" ;
+    dcterms:identifier "AU0047" .
+
+sg:PB0002 a bf:Organization ;
+    rdfs:label "Black Sparrow Press" ;
+    dcterms:identifier "PB0002" .
+
+sg:PB0004 a bf:Organization ;
+    rdfs:label "Conari Press" ;
+    dcterms:identifier "PB0004" .
+
+sg:PB0005 a bf:Organization ;
+    rdfs:label "Farrar, Straus and Giroux" ;
+    dcterms:identifier "PB0005" .
+
+sg:PB0006 a bf:Organization ;
+    rdfs:label "Harvard University Press" ;
+    dcterms:identifier "PB0006" .
+
+sg:PB0007 a bf:Organization ;
+    rdfs:label "Viking" ;
+    dcterms:identifier "PB0007" .
+
+sg:PB0008 a bf:Organization ;
+    rdfs:label "Drawn & Quarterly" ;
+    dcterms:identifier "PB0008" .
+
+sg:PB0009 a bf:Organization ;
+    rdfs:label "Abrams" ;
+    dcterms:identifier "PB0009" .
+
+sg:PB0010 a bf:Organization ;
+    rdfs:label "Stanford University Press" ;
+    dcterms:identifier "PB0010" .
+
+sg:PB0011 a bf:Organization ;
+    rdfs:label "Liveright Publishing Corporation" ;
+    dcterms:identifier "PB0011" .
+
+sg:SU0009 a skos:Concept ;
+    dcterms:identifier "SU0009" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Photography"@en .
+
+sg:form-art-book rdfs:label "Art book" .
+
+sg:form-art-monograph rdfs:label "Art monograph" .
+
+sg:form-comic-strip-collection rdfs:label "Comic strip collection" .
+
+sg:form-comics-collection rdfs:label "Comics collection" .
+
+sg:form-diary rdfs:label "Diary" .
+
+sg:form-fiction rdfs:label "Fiction" .
+
+sg:form-graphic-adaptation rdfs:label "Graphic adaptation" .
+
+sg:form-graphic-history rdfs:label "Graphic history" .
+
+sg:form-journals rdfs:label "Journals" .
+
+sg:form-literary-history rdfs:label "Literary history" .
+
+sg:form-manga rdfs:label "Manga" .
+
+sg:form-memoir rdfs:label "Memoir" .
+
+sg:form-novel rdfs:label "Novel" .
+
+sg:form-novels-omnibus rdfs:label "Novels (omnibus)" .
+
+sg:form-photobook rdfs:label "Photobook" .
+
+sg:form-plays rdfs:label "Plays" .
+
+sg:form-poetry-translation rdfs:label "Poetry (translation)" .
+
+sg:AU0010 a bf:Person ;
+    rdfs:label "Tolstoy, Aleksey" ;
+    dcterms:identifier "AU0010" ;
+    skos:altLabel "Aleksey Tolstoy" .
+
+sg:AU0011 a bf:Person ;
+    rdfs:label "Kerouac, Jack" ;
+    dcterms:identifier "AU0011" ;
+    skos:altLabel "Jack Kerouac" .
+
+sg:AU0018 a bf:Person ;
+    rdfs:label "Codrescu, Andrei" ;
+    dcterms:identifier "AU0018" ;
+    skos:altLabel "Andrei Codrescu" .
+
+sg:AU0023 a bf:Person ;
+    rdfs:label "Ruhl, Sarah" ;
+    dcterms:identifier "AU0023" ;
+    skos:altLabel "Sarah Ruhl" .
+
+sg:SR0001 a bf:Series ;
+    rdfs:label "Dzieła zebrane (Miłosz, Znak)"@pl ;
+    dcterms:identifier "SR0001" .
+
+sg:SU0010 a skos:Concept ;
+    dcterms:identifier "SU0010" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Translation"@en .
+
+sg:SU0012 a skos:Concept ;
+    dcterms:identifier "SU0012" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Russian literature"@en .
+
+sg:form-anthology rdfs:label "Anthology" .
+
+sg:form-biography rdfs:label "Biography" .
+
+sg:form-collected-works rdfs:label "Collected works" .
+
+sg:form-criticism rdfs:label "Criticism" .
+
+sg:form-graphic-memoir rdfs:label "Graphic memoir" .
+
+sg:form-interviews rdfs:label "Interviews" .
+
+sg:form-novel-translation rdfs:label "Novel (translation)" .
+
+sg:form-play rdfs:label "Play" .
+
+sg:form-reference rdfs:label "Reference" .
+
+sg:form-satire rdfs:label "Satire" .
+
+sg:AU0002 a bf:Person ;
+    rdfs:label "Neruda, Pablo" ;
+    dcterms:identifier "AU0002" ;
+    skos:altLabel "Pablo Neruda" .
+
+sg:AU0020 a bf:Person ;
+    rdfs:label "Plath, Sylvia" ;
+    dcterms:identifier "AU0020" ;
+    skos:altLabel "Sylvia Plath" .
+
+sg:AU0033 a bf:Person ;
+    rdfs:label "Moore, Alan" ;
+    dcterms:identifier "AU0033" ;
+    skos:altLabel "Alan Moore" .
+
+sg:PB0003 a bf:Organization ;
+    rdfs:label "DC Comics" ;
+    dcterms:identifier "PB0003" .
+
+sg:SU0005 a skos:Concept ;
+    dcterms:identifier "SU0005" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Theatre"@en .
+
+sg:SU0007 a skos:Concept ;
+    dcterms:identifier "SU0007" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Humor and satire"@en .
+
+sg:SU0008 a skos:Concept ;
+    dcterms:identifier "SU0008" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Art and design"@en .
+
+sg:PB0001 a bf:Organization ;
+    rdfs:label "Znak" ;
+    dcterms:identifier "PB0001" .
+
+sg:SU0002 a skos:Concept ;
+    dcterms:identifier "SU0002" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Beat Generation"@en .
+
+sg:form-graphic-novel rdfs:label "Graphic novel" .
+
+sg:SU0004 a skos:Concept ;
+    dcterms:identifier "SU0004" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Poetry criticism and craft"@en .
+
+sg:SU0011 a skos:Concept ;
+    dcterms:identifier "SU0011" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Biography and memoir"@en .
+
+sg:form-essays rdfs:label "Essays" .
+
+sg:AU0001 a bf:Person ;
+    rdfs:label "Miłosz, Czesław" ;
+    dcterms:identifier "AU0001" ;
+    skos:altLabel "Czesław Miłosz" .
+
+sg:SU0006 a skos:Concept ;
+    dcterms:identifier "SU0006" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Comics and graphic novels"@en .
+
+sg:scheme a skos:ConceptScheme ;
+    rdfs:label "Shelf Graph working subjects (not LCSH)" .
+
+sg:form-poetry rdfs:label "Poetry" .
+
+<http://id.loc.gov/vocabulary/languages/pol> rdfs:label "Polish" .
+
+sg:SU0001 a skos:Concept ;
+    dcterms:identifier "SU0001" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Polish literature"@en .
+
+sg:SU0003 a skos:Concept ;
+    dcterms:identifier "SU0003" ;
+    skos:inScheme sg:scheme ;
+    skos:prefLabel "Poetry"@en .
+
+<http://id.loc.gov/vocabulary/languages/eng> rdfs:label "English" .
+

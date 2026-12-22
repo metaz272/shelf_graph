@@ -1,6 +1,8 @@
-# Shelf Graph sample: 12 complete records (creator, language, form, subject, publisher).
-# BIBFRAME for Work/Instance/Item, SKOS for subjects. sg: is a local namespace.
-# Records are unverified transcriptions from spine photos. The Translating Neruda publisher comes from title knowledge, not the spine: confirm on the title page.
+# Shelf Graph v2 (compact model): 12 complete records (creator, language, form, subject, publisher)
+# Model: bf:Work with Dublin Core creator/publisher, BIBFRAME subject/language/form/series, SKOS subjects. No Instance, Item, Title or Contribution nodes.
+# Namespace sg: is a placeholder (https://example.org/shelfgraph/). Every record is an unverified transcription from spine photos.
+# sg:missingField marks records with no creator or publisher; records with no creator are NeedsReview.
+# No blank nodes: loading the file twice creates no duplicates. Load it instead of any v1 catalog file, not in addition.
 
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -8,41 +10,145 @@
 @prefix sg: <https://example.org/shelfgraph/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-sg:BK0003-it a bf:Item ;
-    bf:itemOf sg:BK0003-i .
+sg:BK0003 a bf:Work ;
+    rdfs:label "Translating Neruda"@en ;
+    bf:genreForm sg:form-criticism ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:AU0002,
+        sg:SU0003,
+        sg:SU0010 ;
+    dcterms:creator sg:AU0003 ;
+    dcterms:identifier "BK0003" ;
+    dcterms:publisher sg:PB0010 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0007-it a bf:Item ;
-    bf:itemOf sg:BK0007-i .
+sg:BK0007 a bf:Work ;
+    rdfs:label "Kontynenty"@pl ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0007" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0008-it a bf:Item ;
-    bf:itemOf sg:BK0008-i .
+sg:BK0008 a bf:Work ;
+    rdfs:label "Przygody młodego umysłu"@pl ;
+    bf:genreForm sg:form-collected-works ;
+    bf:hasSeries sg:SR0001 ;
+    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0008" ;
+    dcterms:publisher sg:PB0001 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0011-it a bf:Item ;
-    bf:itemOf sg:BK0011-i .
+sg:BK0011 a bf:Work ;
+    rdfs:label "Miłosz’s ABC’s"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0001 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0011" ;
+    dcterms:publisher sg:PB0005 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0012-it a bf:Item ;
-    bf:itemOf sg:BK0012-i .
+sg:BK0012 a bf:Work ;
+    rdfs:label "The Witness of Poetry"@en ;
+    bf:genreForm sg:form-essays ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003,
+        sg:SU0004 ;
+    dcterms:creator sg:AU0001 ;
+    dcterms:identifier "BK0012" ;
+    dcterms:publisher sg:PB0006 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0024-it a bf:Item ;
-    bf:itemOf sg:BK0024-i .
+sg:BK0024 a bf:Work ;
+    rdfs:label "Women of the Beat Generation"@en ;
+    bf:genreForm sg:form-biography ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0002,
+        sg:SU0011 ;
+    dcterms:creator sg:AU0012 ;
+    dcterms:identifier "BK0024" ;
+    dcterms:publisher sg:PB0004 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0026-it a bf:Item ;
-    bf:itemOf sg:BK0026-i .
+sg:BK0026 a bf:Work ;
+    rdfs:label "The Last Night of the Earth Poems"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0014 ;
+    dcterms:identifier "BK0026" ;
+    dcterms:publisher sg:PB0002 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0030-it a bf:Item ;
-    bf:itemOf sg:BK0030-i .
+sg:BK0030 a bf:Work ;
+    rdfs:label "Up Late: American Poetry Since 1970"@en ;
+    bf:genreForm sg:form-anthology ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0018 ;
+    dcterms:identifier "BK0030" ;
+    dcterms:publisher sg:PB0007 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0043-it a bf:Item ;
-    bf:itemOf sg:BK0043-i .
+sg:BK0043 a bf:Work ;
+    rdfs:label "No Thanks"@en ;
+    bf:genreForm sg:form-poetry ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0003 ;
+    dcterms:creator sg:AU0028 ;
+    dcterms:identifier "BK0043" ;
+    dcterms:publisher sg:PB0011 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0048-it a bf:Item ;
-    bf:itemOf sg:BK0048-i .
+sg:BK0048 a bf:Work ;
+    rdfs:label "Watchmen"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0033,
+        sg:AU0034 ;
+    dcterms:identifier "BK0048" ;
+    dcterms:publisher sg:PB0003 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0050-it a bf:Item ;
-    bf:itemOf sg:BK0050-i .
+sg:BK0050 a bf:Work ;
+    rdfs:label "The League of Extraordinary Gentlemen"@en ;
+    bf:genreForm sg:form-graphic-novel ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0033,
+        sg:AU0035 ;
+    dcterms:identifier "BK0050" ;
+    dcterms:publisher sg:PB0003 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
-sg:BK0059-it a bf:Item ;
-    bf:itemOf sg:BK0059-i .
+sg:BK0059 a bf:Work ;
+    rdfs:label "Constitution Illustrated"@en ;
+    bf:genreForm sg:form-graphic-adaptation ;
+    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
+    bf:subject sg:SU0006 ;
+    dcterms:creator sg:AU0043 ;
+    dcterms:identifier "BK0059" ;
+    dcterms:publisher sg:PB0008 ;
+    dcterms:source "Transcribed from spine photograph" ;
+    sg:verificationStatus sg:Unverified .
 
 sg:AU0002 a bf:Person ;
     rdfs:label "Neruda, Pablo" ;
@@ -88,220 +194,6 @@ sg:AU0043 a bf:Person ;
     rdfs:label "Sikoryak, R." ;
     dcterms:identifier "AU0043" ;
     skos:altLabel "R. Sikoryak" .
-
-sg:BK0003 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0003 ] ;
-    bf:genreForm sg:form-criticism ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:AU0002,
-        sg:SU0003,
-        sg:SU0010 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Translating Neruda"@en ] ;
-    dcterms:identifier "BK0003" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0003-i a bf:Instance ;
-    bf:instanceOf sg:BK0003 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0010 ] .
-
-sg:BK0007 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0001 ] ;
-    bf:genreForm sg:form-collected-works ;
-    bf:hasSeries sg:SR0001 ;
-    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
-    bf:subject sg:SU0001 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Kontynenty"@pl ] ;
-    dcterms:identifier "BK0007" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0007-i a bf:Instance ;
-    bf:instanceOf sg:BK0007 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0001 ] .
-
-sg:BK0008 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0001 ] ;
-    bf:genreForm sg:form-collected-works ;
-    bf:hasSeries sg:SR0001 ;
-    bf:language <http://id.loc.gov/vocabulary/languages/pol> ;
-    bf:subject sg:SU0001 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Przygody młodego umysłu"@pl ] ;
-    dcterms:identifier "BK0008" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0008-i a bf:Instance ;
-    bf:instanceOf sg:BK0008 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0001 ] .
-
-sg:BK0011 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0001 ] ;
-    bf:genreForm sg:form-essays ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0001 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Miłosz’s ABC’s"@en ] ;
-    dcterms:identifier "BK0011" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0011-i a bf:Instance ;
-    bf:instanceOf sg:BK0011 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0005 ] .
-
-sg:BK0012 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0001 ] ;
-    bf:genreForm sg:form-essays ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0003,
-        sg:SU0004 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "The Witness of Poetry"@en ] ;
-    dcterms:identifier "BK0012" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0012-i a bf:Instance ;
-    bf:instanceOf sg:BK0012 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0006 ] .
-
-sg:BK0024 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0012 ] ;
-    bf:genreForm sg:form-biography ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0002,
-        sg:SU0011 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Women of the Beat Generation"@en ] ;
-    dcterms:identifier "BK0024" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0024-i a bf:Instance ;
-    bf:instanceOf sg:BK0024 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0004 ] .
-
-sg:BK0026 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0014 ] ;
-    bf:genreForm sg:form-poetry ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0003 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "The Last Night of the Earth Poems"@en ] ;
-    dcterms:identifier "BK0026" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0026-i a bf:Instance ;
-    bf:instanceOf sg:BK0026 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0002 ] .
-
-sg:BK0030 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0018 ] ;
-    bf:genreForm sg:form-anthology ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0003 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Up Late: American Poetry Since 1970"@en ] ;
-    dcterms:identifier "BK0030" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0030-i a bf:Instance ;
-    bf:instanceOf sg:BK0030 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0007 ] .
-
-sg:BK0043 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0028 ] ;
-    bf:genreForm sg:form-poetry ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0003 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "No Thanks"@en ] ;
-    dcterms:identifier "BK0043" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0043-i a bf:Instance ;
-    bf:instanceOf sg:BK0043 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0011 ] .
-
-sg:BK0048 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0034 ],
-        [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0033 ] ;
-    bf:genreForm sg:form-graphic-novel ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0006 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Watchmen"@en ] ;
-    dcterms:identifier "BK0048" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0048-i a bf:Instance ;
-    bf:instanceOf sg:BK0048 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0003 ] .
-
-sg:BK0050 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0035 ],
-        [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0033 ] ;
-    bf:genreForm sg:form-graphic-novel ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0006 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "The League of Extraordinary Gentlemen"@en ] ;
-    dcterms:identifier "BK0050" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0050-i a bf:Instance ;
-    bf:instanceOf sg:BK0050 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0003 ] .
-
-sg:BK0059 a bf:Work ;
-    bf:contribution [ a bf:PrimaryContribution ;
-            bf:agent sg:AU0043 ] ;
-    bf:genreForm sg:form-graphic-adaptation ;
-    bf:language <http://id.loc.gov/vocabulary/languages/eng> ;
-    bf:subject sg:SU0006 ;
-    bf:title [ a bf:Title ;
-            bf:mainTitle "Constitution Illustrated"@en ] ;
-    dcterms:identifier "BK0059" ;
-    dcterms:source "Transcribed from spine photograph" ;
-    sg:verificationStatus sg:Unverified .
-
-sg:BK0059-i a bf:Instance ;
-    bf:instanceOf sg:BK0059 ;
-    bf:provisionActivity [ a bf:Publication ;
-            bf:agent sg:PB0008 ] .
 
 sg:PB0002 a bf:Organization ;
     rdfs:label "Black Sparrow Press" ;

@@ -10,8 +10,8 @@ PREFIX sg:      <https://example.org/shelfgraph/>
 SELECT ?work ?uid ?title WHERE {
   VALUES ?agent { {{agent}} }
   ?work a bf:Work ;
-        bf:contribution/bf:agent ?agent ;
-        bf:title/bf:mainTitle ?title .
+        dcterms:creator ?agent ;
+        rdfs:label ?title .
   OPTIONAL { ?work dcterms:identifier ?uid }
 }
 ORDER BY ?title
