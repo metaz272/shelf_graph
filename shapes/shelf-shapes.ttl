@@ -1,4 +1,4 @@
-# SHACL shapes: what a "complete" record means in this catalog.
+# SHACL shapes (model v2): what a "complete" record means.
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix bf:      <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -7,21 +7,14 @@
 
 sg:WorkShape a sh:NodeShape ; sh:targetClass bf:Work ;
   sh:property
-    [ sh:path ( bf:title bf:mainTitle ) ; sh:minCount 1 ; sh:message "Work needs a main title" ] ,
-    [ sh:path ( bf:contribution bf:agent ) ; sh:minCount 1 ; sh:message "Work needs at least one creator" ] ,
+    [ sh:path rdfs:label ; sh:minCount 1 ; sh:message "Work needs a title (label)" ] ,
+    [ sh:path dcterms:creator ; sh:minCount 1 ; sh:message "Work needs at least one creator" ] ,
+    [ sh:path dcterms:publisher ; sh:minCount 1 ; sh:message "Work needs a publisher" ] ,
     [ sh:path bf:language ; sh:minCount 1 ; sh:message "Work needs a language" ] ,
     [ sh:path bf:genreForm ; sh:minCount 1 ; sh:message "Work needs a form" ] ,
     [ sh:path bf:subject ; sh:minCount 1 ; sh:message "Work needs at least one subject" ] ,
     [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^BK[0-9]{4}$" ; sh:message "Work needs one UID like BK0001" ] ,
     [ sh:path sg:verificationStatus ; sh:minCount 1 ; sh:in ( sg:Verified sg:Unverified sg:NeedsReview ) ; sh:message "Work needs a verification status" ] .
-
-sg:InstanceShape a sh:NodeShape ; sh:targetClass bf:Instance ;
-  sh:property
-    [ sh:path bf:instanceOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class bf:Work ; sh:message "Instance must belong to exactly one Work" ] ,
-    [ sh:path ( bf:provisionActivity bf:agent ) ; sh:minCount 1 ; sh:message "Instance needs a publisher" ] .
-
-sg:ItemShape a sh:NodeShape ; sh:targetClass bf:Item ;
-  sh:property [ sh:path bf:itemOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class bf:Instance ; sh:message "Item must belong to exactly one Instance" ] .
 
 sg:AgentShape a sh:NodeShape ; sh:targetClass bf:Person , bf:Organization ;
   sh:property
