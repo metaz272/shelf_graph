@@ -11,7 +11,7 @@ SELECT ?work ?uid ?title ?isTranslation WHERE {
   VALUES ?lang { {{language}} }
   ?work a bf:Work ;
         bf:language ?lang ;
-        bf:title/bf:mainTitle ?title .
+        rdfs:label ?title .
   {{formClause}}
   OPTIONAL { ?work dcterms:identifier ?uid }
   BIND(EXISTS { ?work bf:translationOf ?original } AS ?isTranslation)

@@ -13,7 +13,7 @@ SELECT DISTINCT ?influencer ?name ?work ?title WHERE {
   GRAPH sg:wikidata-cache { ?wdAuthor wdt:P737 ?wdInfluencer . }
   ?influencer skos:exactMatch ?wdInfluencer ;
               rdfs:label ?name .
-  ?work bf:contribution/bf:agent ?influencer ;
-        bf:title/bf:mainTitle ?title .
+  ?work dcterms:creator ?influencer ;
+        rdfs:label ?title .
 }
 ORDER BY ?name ?title
