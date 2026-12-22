@@ -38,7 +38,7 @@ PREFIX sg: <${SG}>
 `;
 const STOP=new Set('what whats s which do does i my me have own the a an is are was were of in to and there give show tell list find all that this for with it'.split(' '));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim();
-const ENT=[['agent','?e a bf:Person ; rdfs:label ?h . ?e (rdfs:label|skos:altLabel) ?l'],['work','?e a bf:Work ; bf:title/bf:mainTitle ?l . BIND(?l AS ?h)'],['concept','?e a skos:Concept ; skos:prefLabel ?l . BIND(?l AS ?h)'],['publisher','?e a bf:Organization ; rdfs:label ?l . BIND(?l AS ?h)'],['series','?e a bf:Series ; rdfs:label ?l . BIND(?l AS ?h)'],['language','?w bf:language ?e . ?e rdfs:label ?l . BIND(?l AS ?h)'],['form','?w bf:genreForm ?e . ?e rdfs:label ?l . BIND(?l AS ?h)'],['movement','GRAPH sg:wikidata-cache { ?x wdt:P135 ?e . ?e rdfs:label ?l } BIND(?l AS ?h)']];
+const ENT=[['agent','?e a bf:Person ; rdfs:label ?h . ?e (rdfs:label|skos:altLabel) ?l'],['work','?e a bf:Work ; rdfs:label ?l . BIND(?l AS ?h)'],['concept','?e a skos:Concept ; skos:prefLabel ?l . BIND(?l AS ?h)'],['publisher','?e a bf:Organization ; rdfs:label ?l . BIND(?l AS ?h)'],['series','?e a bf:Series ; rdfs:label ?l . BIND(?l AS ?h)'],['language','?w bf:language ?e . ?e rdfs:label ?l . BIND(?l AS ?h)'],['form','?w bf:genreForm ?e . ?e rdfs:label ?l . BIND(?l AS ?h)'],['movement','GRAPH sg:wikidata-cache { ?x wdt:P135 ?e . ?e rdfs:label ?l } BIND(?l AS ?h)']];
 const NEED={Agent:['agent'],Work:['work'],Concept:['concept'],Org:['publisher','series'],Language:['language'],Movement:['movement']};
 const DEFAULT={agent:'by-author',work:'title-details',concept:'by-subject',publisher:'by-publisher-or-series',series:'by-publisher-or-series',language:'language-form',movement:'movement-members'};
 function buildIndex(store){
@@ -103,17 +103,17 @@ const KL={creator:'Creator of',about:'About this',subject:'Has subject',publishe
 function buildGraph(store){
   const n={},adj={},rows=q=>store.query(PFX+q),g=(r,k)=>r.get(k)?r.get(k).value:'';
   const add=(r,type)=>{const id=g(r,'e');if(n[id])return;n[id]={id,type,label:g(r,'l'),uid:g(r,'uid'),natural:g(r,'nat'),qid:g(r,'q').split('/').pop(),lang:g(r,'lang'),form:g(r,'form'),status:g(r,'st')&&loc(g(r,'st'))};adj[id]=[]};
-  for(const r of rows('SELECT ?e ?l ?uid ?lang ?form ?st WHERE { ?e a bf:Work ; bf:title/bf:mainTitle ?l ; dcterms:identifier ?uid . OPTIONAL{?e bf:language/rdfs:label ?lang} OPTIONAL{?e bf:genreForm/rdfs:label ?form} OPTIONAL{?e sg:verificationStatus ?st} }'))add(r,'book');
+  for(const r of rows('SELECT ?e ?l ?uid ?lang ?form ?st WHERE { ?e a bf:Work ; rdfs:label ?l ; dcterms:identifier ?uid . OPTIONAL{?e bf:language/rdfs:label ?lang} OPTIONAL{?e bf:genreForm/rdfs:label ?form} OPTIONAL{?e sg:verificationStatus ?st} }'))add(r,'book');
   for(const r of rows('SELECT ?e ?l ?uid (SAMPLE(?a) AS ?nat) WHERE { ?e a bf:Person ; rdfs:label ?l ; dcterms:identifier ?uid . OPTIONAL{?e skos:altLabel ?a} } GROUP BY ?e ?l ?uid'))add(r,'agent');
   for(const r of rows('SELECT ?e ?l ?uid WHERE { ?e a skos:Concept ; skos:prefLabel ?l ; dcterms:identifier ?uid }'))add(r,'subject');
   for(const r of rows('SELECT ?e ?l ?uid WHERE { ?e a bf:Organization ; rdfs:label ?l ; dcterms:identifier ?uid }'))add(r,'publisher');
   for(const r of rows('SELECT ?e ?l ?uid WHERE { ?e a bf:Series ; rdfs:label ?l ; dcterms:identifier ?uid }'))add(r,'series');
   for(const r of rows('SELECT ?e ?m WHERE { ?e a bf:Person ; (skos:exactMatch|<http://xmlns.com/foaf/0.1/isPrimaryTopicOf>) ?m }')){const x=n[g(r,'e')],m=g(r,'m');if(!x)continue;if(m.includes('wikidata.org/entity/'))x.qid=m.split('/').pop();else if(m.includes('viaf.org/viaf/'))x.viaf=m;else if(m.includes('id.loc.gov/authorities/'))x.lc=m;else if(m.includes('wikipedia.org/wiki/'))x.wp=m}
   const edge=(q,k)=>{for(const r of rows(q)){const a=g(r,'a'),b=g(r,'b');if(n[a]&&n[b]){adj[a].push({id:b,k});adj[b].push({id:a,k})}}};
-  edge('SELECT DISTINCT ?a ?b WHERE { ?a bf:contribution/bf:agent ?b }','creator');
+  edge('SELECT DISTINCT ?a ?b WHERE { ?a dcterms:creator ?b }','creator');
   edge('SELECT DISTINCT ?a ?b WHERE { ?a bf:subject ?b . ?b a bf:Person }','about');
   edge('SELECT DISTINCT ?a ?b WHERE { ?a bf:subject ?b . ?b a skos:Concept }','subject');
-  edge('SELECT DISTINCT ?a ?b WHERE { ?i bf:instanceOf ?a ; bf:provisionActivity/bf:agent ?b }','publisher');
+  edge('SELECT DISTINCT ?a ?b WHERE { ?a dcterms:publisher ?b }','publisher');
   edge('SELECT DISTINCT ?a ?b WHERE { ?a bf:hasSeries ?b }','series');
   return {n,adj};
 }
@@ -154,7 +154,7 @@ function show(q,it,alts){
   const tbl=r.rows.length?`<div class="wrap"><table><thead><tr>${vis.map(i=>`<th>${esc(r.cols[i])}</th>`).join('')}</tr></thead><tbody>${r.rows.map((row,k)=>`<tr${ids[k]?` data-iri="${esc(ids[k])}" title="Click for details"`:''}>${vis.map(i=>`<td>${esc(row[i].iri?loc(row[i].v):row[i].v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p>No matching records in the catalog.</p>';
   $('#out').innerHTML=`<section><h2>${esc(what)}</h2><p class="sub">${r.rows.length} result${r.rows.length===1?'':'s'}. Template: ${esc(it.t.id)} (question ${it.t.q}: ${esc(it.t.question)})</p>${tbl}`+
   (alts.length?`<div class="chips">Other readings: ${alts.map((a,i)=>`<button type="button" class="chip" data-alt="${i}">${esc(a.t.question)}</button>`).join('')}</div>`:'')+
-  `<details><summary>SPARQL that ran</summary><pre>${esc(r.sparql)}</pre></details></section>`;
+  `<div class="chips"><button type="button" class="chip" data-copy>Copy SPARQL</button></div><details><summary>SPARQL that ran</summary><pre>${esc(r.sparql)}</pre></details></section>`;
   $('#out').querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>show(q,alts[+b.dataset.alt],[it,...alts.filter((_,j)=>j!==+b.dataset.alt)].slice(0,2)));
 }
 function ask(q){
@@ -165,6 +165,9 @@ function ask(q){
 }
 $('#f').onsubmit=e=>{e.preventDefault();ask($('#q').value)};
 $('#ex').onclick=e=>{if(e.target.classList.contains('chip')&&!$('#go').disabled)ask(e.target.textContent)};
+// ==copy==
+$('#out').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.closest('section').querySelector('pre').textContent;const done=()=>{b.textContent='Copied \u2713';setTimeout(()=>{b.textContent='Copy SPARQL'},1600)};const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){b.textContent='Copy failed'}a.remove()};(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(done,fb):Promise.reject()).catch(fb)});
+// ==end copy==
 function openPanel(id){if(!G.n[id])return;$('#d').innerHTML=panelHtml(G,id);$('#m').classList.add('pn');$('#d').scrollTop=0;document.querySelectorAll('#out tr[data-iri]').forEach(t=>t.classList.toggle('on',t.dataset.iri===id))}
 $('#out').addEventListener('click',e=>{const tr=e.target.closest('tr[data-iri]');if(tr)openPanel(tr.dataset.iri)});
 $('#d').addEventListener('click',e=>{if(e.target.closest('[data-close]')){$('#m').classList.remove('pn');document.querySelectorAll('#out tr.on').forEach(t=>t.classList.remove('on'));return}const c=e.target.closest('[data-go]');if(c)openPanel(c.dataset.go)});
