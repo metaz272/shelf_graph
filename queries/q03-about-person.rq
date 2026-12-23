@@ -11,7 +11,7 @@ SELECT ?work ?uid ?title WHERE {
   VALUES ?person { {{agent}} }
   ?work a bf:Work ;
         bf:subject ?person ;
-        bf:title/bf:mainTitle ?title .
+        rdfs:label ?title .
   OPTIONAL { ?work dcterms:identifier ?uid }
 }
 ORDER BY ?title
