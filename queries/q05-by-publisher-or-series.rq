@@ -9,10 +9,10 @@ PREFIX sg:      <https://example.org/shelfgraph/>
 
 SELECT DISTINCT ?work ?uid ?title WHERE {
   VALUES ?org { {{org}} }
-  { ?inst bf:instanceOf ?work ; bf:provisionActivity/bf:agent ?org . }
+  { ?work dcterms:publisher ?org . }
   UNION
   { ?work bf:hasSeries ?org . }
-  ?work bf:title/bf:mainTitle ?title .
+  ?work rdfs:label ?title .
   OPTIONAL { ?work dcterms:identifier ?uid }
 }
 ORDER BY ?title
