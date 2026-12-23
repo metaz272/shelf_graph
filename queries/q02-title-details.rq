@@ -13,12 +13,11 @@ SELECT ?work ?title ?language ?form
   (GROUP_CONCAT(DISTINCT ?publisher; separator="; ") AS ?publishers)
 WHERE {
   VALUES ?work { {{work}} }
-  ?work bf:title/bf:mainTitle ?title .
-  OPTIONAL { ?work bf:contribution/bf:agent/rdfs:label ?creator }
+  ?work rdfs:label ?title .
+  OPTIONAL { ?work dcterms:creator/rdfs:label ?creator }
   OPTIONAL { ?work bf:subject/(skos:prefLabel|rdfs:label) ?subject }
   OPTIONAL { ?work bf:language/rdfs:label ?language }
   OPTIONAL { ?work bf:genreForm/rdfs:label ?form }
-  OPTIONAL { ?inst bf:instanceOf ?work ;
-                   bf:provisionActivity/bf:agent/rdfs:label ?publisher }
+  OPTIONAL { ?work dcterms:publisher/rdfs:label ?publisher }
 }
 GROUP BY ?work ?title ?language ?form

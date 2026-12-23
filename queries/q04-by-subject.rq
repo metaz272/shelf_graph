@@ -12,7 +12,7 @@ SELECT DISTINCT ?work ?uid ?title WHERE {
   ?concept skos:narrower* ?c .
   ?work a bf:Work ;
         bf:subject ?c ;
-        bf:title/bf:mainTitle ?title .
+        rdfs:label ?title .
   OPTIONAL { ?work dcterms:identifier ?uid }
 }
 ORDER BY ?title
